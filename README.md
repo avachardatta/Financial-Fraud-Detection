@@ -83,10 +83,16 @@ Fraud is rare (0.13%) but expensive (12.06 billion), and all of it is in TRANSFE
 ## 8. Files
 
 ```
-financial_transactions_fraud_detection_project.sql   # table creation + all analysis queries
+schema.sql           # CREATE TABLE financial_transactions
+load_data.sql        # loads the PaySim CSV into the table
+analysis_queries.sql # all analysis queries (with the expected results in comments)
 ```
 
-The 6.36M-row CSV is not in the repo (too large); download PaySim from Kaggle and load it into the `financial_transactions` table.
+The 6.36M-row CSV is not in the repo (too large); download PaySim from Kaggle, save it in the repo folder as `paysim.csv`, then run:
+
+`psql -d your_database -v ON_ERROR_STOP=1 -f schema.sql -f load_data.sql -f analysis_queries.sql`
+
+The query files were tested for errors on PostgreSQL 16 using a small sample table with the same columns. The numbers in this README come from your run on the full PaySim file.
 
 ## 9. Limitations and next steps
 

@@ -1,22 +1,10 @@
-CREATE TABLE financial_transactions (
-    step INT,
-    type VARCHAR(20),
-    amount NUMERIC(15, 2),
-    nameOrig VARCHAR(50),
-    oldbalanceOrg NUMERIC(15, 2),
-    newbalanceOrig NUMERIC(15, 2),
-    nameDest VARCHAR(50),
-    oldbalanceDest NUMERIC(15, 2),
-    newbalanceDest NUMERIC(15, 2),
-    isFraud SMALLINT,
-    isFlaggedFraud SMALLINT
-);
-
+-- Fraud analysis queries. Run schema.sql and load_data.sql first.
+-- The 'result:' comments show what each query returns on the full PaySim data.
 
 -- The total number of transactions in the dataset
 SELECT
 	COUNT(*) 
-FROM financial_transactions   --- ans 6362620
+FROM financial_transactions;   -- result: 6,362,620
 
 
 
@@ -25,7 +13,7 @@ FROM financial_transactions   --- ans 6362620
 SELECT
 	COUNT(*)
 FROM financial_transactions
-WHERE isfraud = 1;	   = 8213
+WHERE isfraud = 1;   -- result: 8,213
 
 
 -- The overall fraud percentage
@@ -40,7 +28,7 @@ SELECT
     total_tx,
     total_fraud,
     ROUND((total_fraud * 100.0) / total_tx ,2)AS fraud_percentage
-FROM fraud_counts;                                    ------ 0.13 %
+FROM fraud_counts;   -- result: 0.13 %
 
 
 -- Write a query to find the total number of transactions and the total number of fraud cases grouped by the transaction
@@ -56,8 +44,6 @@ GROUP BY type
 ORDER BY no_of_fraud DESC;
 
 
-
-
 -- Write a query to find the minimum, maximum, and average transaction amount for normal transactions
 
 
@@ -69,8 +55,6 @@ SELECT
 	ROUND(AVG(amount),2) AS avg_transaction_amt
 FROM financial_transactions 
 GROUP BY isfraud;
-
-
 
 
 -- Write a query to find how many fraud cases (isFraud = 1) resulted in the victim's account balance being left at exactly zero 
