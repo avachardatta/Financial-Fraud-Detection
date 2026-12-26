@@ -92,7 +92,7 @@ The 6.36M-row CSV is not in the repo (too large); download PaySim from Kaggle, s
 
 `psql -d your_database -v ON_ERROR_STOP=1 -f schema.sql -f load_data.sql -f analysis_queries.sql`
 
-The query files were tested for errors on PostgreSQL 16 using a small sample table with the same columns. The numbers in this README come from your run on the full PaySim file.
+The query files were tested for errors on PostgreSQL 16 using a small sample table with the same columns. The numbers in this README come from my run on the full PaySim file.
 
 ## 9. Limitations and next steps
 
